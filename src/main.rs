@@ -104,15 +104,9 @@ const ES9_DAEMON_ADDR: &str = "127.0.0.1:57130";
 /// which tempo gives, but launching on a boundary needs to know where in the
 /// bar we are. Both of the others deferred that deliberately.
 ///
-/// continuo listens on 57127, and wants the anchor for a different reason
-/// again: it turns it into an `AudioPlayHead` for the plugins it hosts. A
-/// *sequencer* plugin — Patterning 3 — takes no MIDI and needs a transport, so
-/// without this it loads perfectly and renders silence. Taking its bar from
-/// here rather than from a clock of continuo's own is what makes the drum
-/// machine's bar and the looper's bar the same fact rather than two facts that
-/// agree.
-const ANCHOR_TARGETS: &[&str] =
-    &["127.0.0.1:57121", "127.0.0.1:57123", "127.0.0.1:57125", "127.0.0.1:57127"];
+/// Continuo, the plugin host, listened on 57127 for an `AudioPlayHead`; it
+/// was removed from the rig 2026-12-14, and the port with it.
+const ANCHOR_TARGETS: &[&str] = &["127.0.0.1:57121", "127.0.0.1:57123", "127.0.0.1:57125"];
 const MIDI_RX_ADDR: &str = "127.0.0.1:57122";
 /// Where `/clock/origin` goes: es9-daemon's anchor port.
 const ORIGIN_TARGET: &str = "127.0.0.1:57123";
